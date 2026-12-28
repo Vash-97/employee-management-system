@@ -8,12 +8,14 @@ import com.example.ems.entity.Employee;
 import com.example.ems.mapper.DepartmentMapper;
 import com.example.ems.mapper.EmployeeMapper;
 import org.springframework.stereotype.Service;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.math.BigDecimal;
 
 @Service
 public class EmployeeService {
+    private static final Logger log = LoggerFactory.getLogger(EmployeeService.class);
 
     private final EmployeeMapper employeeMapper;
     private final DepartmentMapper departmentMapper;
@@ -27,10 +29,13 @@ public class EmployeeService {
     }
 
     public Employee getEmployeeById(Integer id) {
+        log.debug("开始查询员工，员工ID：{}", id);
         Employee employee = employeeMapper.findById(id);
         if (employee == null) {
+            log.warn("员工不存在，员工ID：{}", id);
             throw new BusinessException("员工不存在");
         }
+        log.info("查询员工成功，员工ID：{}", id);
         return employee;
     }
 
