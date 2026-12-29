@@ -292,3 +292,17 @@ https://github.com/Vash-97/employee-management-system
 **项目类型：** Java 后端实战项目
 
 **主要技术：** Java、Spring Boot、Spring Security、MyBatis、MySQL、JWT、Docker
+
+## 十一、项目运行截图
+
+### Swagger API 接口文档
+
+![Swagger API](docs/images/swagger-api.png)
+
+### 员工查询接口响应
+
+![员工查询](docs/images/employee-query.png)
+
+### Docker 容器运行状态
+
+![Docker Containers](docs/images/docker-containers.png)
