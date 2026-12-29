@@ -107,19 +107,58 @@ employee-management-system
 
 ## 五、数据库设计
 
-项目使用 MySQL 8.0，数据库名称为 `ems`。
+项目使用 MySQL 8.0 作为关系型数据库，数据库名称为 `ems`。
 
-主要数据表：
+### 5.1 数据库 ER 图
+
+```mermaid
+erDiagram
+    departments o|--o{ employees : "包含"
+    employees o|--o| sys_user : "关联"
+
+    departments {
+        int id PK
+        varchar name UK
+    }
+
+    employees {
+        int id PK
+        varchar name
+        decimal salary
+        int department_id FK
+    }
+
+    sys_user {
+        bigint id PK
+        varchar username UK
+        varchar password
+        varchar role
+        int employee_id FK,UK
+        tinyint status
+        datetime create_time
+        datetime update_time
+    }
+```
+
+### 5.2 核心数据表
 
 | 数据表 | 说明 |
 |---|---|
-| employees | 员工信息表 |
-| departments | 部门信息表 |
-| sys_user | 系统用户表 |
+| departments | 部门信息表，存储部门名称 |
+| employees | 员工信息表，存储员工姓名、工资及所属部门 |
+| sys_user | 系统用户表，存储登录账号、密码、角色及账号状态 |
 
-其中，`sys_user` 通过 `employee_id` 与员工表建立关联，用于管理系统登录账号、密码、角色和账号状态。
+### 5.3 表关系说明
 
-密码采用 BCrypt 加密存储，不以明文形式保存。
+1. 部门与员工：一对多关系，一个部门可以关联多名员工，员工可以暂时不关联部门。
+2. 员工与系统用户：一对一可选关系，一个员工最多关联一个系统用户，系统用户也可以不绑定员工。
+
+### 5.4 数据库设计要点
+
+- 使用主键保证数据记录的唯一性。
+- 使用外键维护员工与部门、系统用户与员工之间的关联关系。
+- 使用 UNIQUE 约束保证用户名唯一，以及员工与系统用户关联关系的唯一性。
+- 系统用户密码采用 BCrypt 加密存储。
 
 ## 六、项目运行
 
